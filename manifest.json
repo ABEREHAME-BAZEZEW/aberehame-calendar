@@ -1,0 +1,33 @@
+{
+  "name": "Ethiopian & Gregorian Calendar",
+  "short_name": "My Calendar",
+  "description": "Offline-capable Ethiopian and Gregorian calendar with events, recurring schedules, reminders, bilingual interface and LocalStorage persistence.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#07080a",
+  "background_color": "#07080a",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

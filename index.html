@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional Ethiopian and Gregorian calendar with event management, reminders, bilingual interface and LocalStorage persistence." />
+  <meta name="theme-color" content="#07080a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="My Calendar" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ethiopian &amp; Gregorian Calendar</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Inline icon symbols: no external icon library. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-upcoming" viewBox="0 0 24 24"><path d="M3 12h13M12 7l5 5-5 5M20 5v14"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 12 21l-9-9V3h9l8 8v2Z"/><circle cx="8" cy="8" r="1"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a2 2 0 0 0 .4 2.2l.1.1-2.6 2.6-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8V21h-3.6v-.2A2 2 0 0 0 9 19a2 2 0 0 0-2.2.4l-.1.1-2.6-2.6.1-.1A2 2 0 0 0 4.6 15a2 2 0 0 0-1.8-1.2H3v-3.6h.2A2 2 0 0 0 5 9a2 2 0 0 0-.4-2.2l-.1-.1L7.1 4.1l.1.1A2 2 0 0 0 9 4.6a2 2 0 0 0 1.2-1.8V3h3.6v.2A2 2 0 0 0 15 5a2 2 0 0 0 2.2-.4l.1-.1 2.6 2.6-.1.1A2 2 0 0 0 19.4 9v.2a2 2 0 0 0 1.8 1.2H21v3.6h-.2A2 2 0 0 0 19.4 15Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 15h12v6H6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 17V5M7 10l5-5 5 5M4 21h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-language" viewBox="0 0 24 24"><path d="M4 5h10M9 3v2M7 9c1 4 4 6 8 7M12 12c0 4 2 6 5 8M14 21l4-8 4 8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.01"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">EC<span>.</span></span>
+        <div><strong data-i18n="appName">Ethiopian &amp; Gregorian Calendar</strong><small data-i18n="tagline">All-in-one schedule manager</small></div>
+      </div>
+
+      <nav class="side-nav" aria-label="Sections">
+        <button type="button" class="side-link is-active" data-view="dashboard"><svg class="icon"><use href="#i-grid"></use></svg><span data-i18n="dashboard">Dashboard</span></button>
+        <button type="button" class="side-link" data-view="calendar"><svg class="icon"><use href="#i-calendar"></use></svg><span data-i18n="calendar">Calendar</span></button>
+        <button type="button" class="side-link" data-view="events"><svg class="icon"><use href="#i-list"></use></svg><span data-i18n="myEvents">My Events</span></button>
+        <button type="button" class="side-link" data-view="today"><svg class="icon"><use href="#i-today"></use></svg><span data-i18n="today">Today</span></button>
+        <button type="button" class="side-link" data-view="upcoming"><svg class="icon"><use href="#i-upcoming"></use></svg><span data-i18n="upcoming">Upcoming Events</span></button>
+        <button type="button" class="side-link" data-view="categories"><svg class="icon"><use href="#i-tag"></use></svg><span data-i18n="categories">Categories</span></button>
+        <button type="button" class="side-link" data-view="settings"><svg class="icon"><use href="#i-settings"></use></svg><span data-i18n="settings">Settings</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p data-i18n="appBy">Built with HTML, CSS and vanilla JavaScript</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button type="button" class="icon-button mobile-menu" id="mobileMenu" aria-label="Open sidebar" aria-expanded="false"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="date-summary">
+          <div><span class="date-label" data-i18n="ethiopian">Ethiopian</span><strong id="headerEthiopianDate">—</strong></div>
+          <span class="date-divider"></span>
+          <div><span class="date-label" data-i18n="gregorian">Gregorian</span><strong id="headerGregorianDate">—</strong></div>
+        </div>
+        <div class="top-actions">
+          <div class="connection-status" id="connectionStatus" role="status" aria-live="polite" title="Online">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connectionStatusText" data-i18n="online">Online</span>
+          </div>
+          <div class="notification-wrap">
+            <button type="button" class="icon-button" id="notificationButton" aria-label="Notifications" aria-expanded="false"><svg class="icon"><use href="#i-bell"></use></svg><span class="notification-dot" id="notificationDot" hidden></span></button>
+            <div class="notification-dropdown" id="notificationDropdown" hidden>
+              <div class="dropdown-head"><strong data-i18n="reminderSoon">Upcoming reminders</strong><button type="button" class="text-button" id="clearNotifications">×</button></div>
+              <div id="notificationList" class="notification-list"></div>
+            </div>
+          </div>
+          <button type="button" class="icon-button" id="globalThemeToggle" aria-label="Switch theme"><svg class="icon"><use id="globalThemeIcon" href="#i-sun"></use></svg></button>
+          <button type="button" class="icon-button" id="languageToggle" aria-label="Change language"><svg class="icon"><use href="#i-language"></use></svg><span id="languageCode" class="language-code">EN</span></button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <div class="page-heading">
+          <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Overview of your schedule</p></div>
+          <button type="button" class="btn btn-primary" id="addEventButton"><svg class="icon"><use href="#i-plus"></use></svg><span data-i18n="addEvent">Add Event</span></button>
+        </div>
+
+        <div class="offline-banner" id="offlineBanner" role="status" hidden>
+          <svg class="icon"><use href="#i-info"></use></svg>
+          <span data-i18n="offlineNotice">You are offline. Your saved calendar and local features still work.</span>
+        </div>
+
+        <section class="overview-panel" id="overviewPanel">
+          <article class="stat-card"><span class="stat-icon"><svg class="icon"><use href="#i-calendar"></use></svg></span><div><small data-i18n="totalEvents">Total events</small><strong id="statTotal">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon"><svg class="icon"><use href="#i-today"></use></svg></span><div><small data-i18n="todayEvents">Today’s events</small><strong id="statToday">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon"><svg class="icon"><use href="#i-upcoming"></use></svg></span><div><small data-i18n="nextEvent">Next event</small><strong id="statNext" class="stat-next">—</strong></div></article>
+        </section>
+
+        <section class="panel calendar-panel" id="calendarPanel">
+          <div class="calendar-toolbar">
+            <div class="nav-group">
+              <button type="button" class="icon-button" id="prevPeriod" aria-label="Previous"><svg class="icon"><use href="#i-left"></use></svg></button>
+              <button type="button" class="btn btn-quiet" id="todayButton"><span data-i18n="today">Today</span></button>
+              <button type="button" class="icon-button" id="nextPeriod" aria-label="Next"><svg class="icon"><use href="#i-right"></use></svg></button>
+            </div>
+            <h2 id="periodTitle">Meskerem 2019</h2>
+            <div class="toolbar-right">
+              <div class="segmented" role="group" aria-label="View">
+                <button type="button" class="is-active" data-viewtype="month"><span data-i18n="month">Month</span></button>
+                <button type="button" data-viewtype="week"><span data-i18n="week">Week</span></button>
+                <button type="button" data-viewtype="day"><span data-i18n="day">Day</span></button>
+              </div>
+              <select id="calendarSystem" class="control" aria-label="Calendar system">
+                <option value="ethiopian" data-i18n="ethiopian">Ethiopian</option>
+                <option value="gregorian" data-i18n="gregorian">Gregorian</option>
+              </select>
+              <button type="button" class="icon-button" id="printCalendar" aria-label="Print"><svg class="icon"><use href="#i-print"></use></svg></button>
+            </div>
+          </div>
+
+          <div class="calendar-body">
+            <div class="calendar-views">
+              <div id="monthView" class="calendar-view"></div>
+              <div id="weekView" class="calendar-view" hidden></div>
+              <div id="dayView" class="calendar-view" hidden></div>
+            </div>
+            <aside class="agenda-panel">
+              <h3 id="agendaTitle">Agenda</h3>
+              <div id="agendaList" class="agenda-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel list-panel" id="eventsPanel" hidden>
+          <div class="filter-bar">
+            <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="eventSearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search title, description or location..." /></label>
+            <select id="filterCategory" class="control" aria-label="Category"><option value="" data-i18n="allCategories">All categories</option></select>
+            <input type="date" id="filterDate" class="control" aria-label="Date" />
+            <select id="filterStatus" class="control" aria-label="Status">
+              <option value="all" data-i18n="allStatus">All statuses</option>
+              <option value="upcoming" data-i18n="upcomingOnly">Upcoming</option>
+              <option value="completed" data-i18n="completedOnly">Completed</option>
+            </select>
+            <select id="sortEvents" class="control" aria-label="Sort by">
+              <option value="date" data-i18n="date">Date</option>
+              <option value="title" data-i18n="titleLabel">Title</option>
+            </select>
+          </div>
+          <div id="eventList" class="event-list"></div>
+        </section>
+
+        <section class="panel list-panel" id="upcomingPanel" hidden>
+          <div class="panel-head"><h2 data-i18n="upcoming">Upcoming Events</h2><button type="button" class="btn btn-quiet" id="printUpcoming"><svg class="icon"><use href="#i-print"></use></svg><span data-i18n="print">Print</span></button></div>
+          <div id="upcomingList" class="event-list"></div>
+        </section>
+
+        <section class="panel categories-panel" id="categoriesPanel" hidden>
+          <div class="panel-head"><h2 data-i18n="categories">Categories</h2></div>
+          <div class="category-grid" id="categoryGrid"></div>
+          <form class="inline-form" id="categoryForm">
+            <label><span data-i18n="categoryName">Category name</span><input type="text" id="newCategoryName" required /></label>
+            <label><span data-i18n="categoryColor">Category color</span><input type="color" id="newCategoryColor" value="#d4af37" /></label>
+            <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-plus"></use></svg><span data-i18n="addCategory">Add category</span></button>
+          </form>
+        </section>
+
+        <section class="panel settings-panel" id="settingsPanel" hidden>
+          <div class="panel-head"><h2 data-i18n="settings">Settings</h2></div>
+          <div class="settings-grid">
+            <label><span data-i18n="language">Language</span><select class="control" id="settingLanguage"><option value="en">English</option><option value="am">አማርኛ</option></select></label>
+            <label><span data-i18n="theme">Theme</span><select class="control" id="settingTheme"><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option></select></label>
+            <label><span data-i18n="calendarSystem">Calendar system</span><select class="control" id="settingCalendar"><option value="ethiopian" data-i18n="ethiopian">Ethiopian</option><option value="gregorian" data-i18n="gregorian">Gregorian</option></select></label>
+            <label><span data-i18n="timeFormat">Time format</span><select class="control" id="settingTimeFormat"><option value="12h" data-i18n="hour12">12-hour</option><option value="24h" data-i18n="hour24">24-hour</option></select></label>
+            <label class="checkbox-row"><input type="checkbox" id="settingShowCompleted" /><span data-i18n="showCompleted">Show completed events</span></label>
+            <label><span data-i18n="customMinutes">Custom (minutes before)</span><input type="number" class="control" id="settingCustomReminder" min="1" max="10080" value="60" /></label>
+          </div>
+
+          <div class="settings-actions">
+            <button type="button" class="btn btn-outline" id="enableNotifications"><svg class="icon"><use href="#i-bell"></use></svg><span data-i18n="enableNotifications">Enable browser notifications</span></button>
+            <button type="button" class="btn btn-outline" id="exportButton"><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="exportJson">Export JSON</span></button>
+            <button type="button" class="btn btn-outline" id="importButton"><svg class="icon"><use href="#i-upload"></use></svg><span data-i18n="importJson">Import JSON</span></button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+            <button type="button" class="btn btn-danger" id="clearDataButton"><svg class="icon"><use href="#i-trash"></use></svg><span data-i18n="clearData">Clear all data</span></button>
+          </div>
+          <p class="hint" data-i18n="notificationNote">Browser notifications need permission and may not work while the browser is closed. In-app reminders still work while this page is open.</p>
+          <div id="settingsMessage" class="inline-message" role="status" hidden></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Event editor modal -->
+  <div class="modal-backdrop" id="eventModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+      <div class="modal-head"><h2 id="eventModalTitle">Add Event</h2><button type="button" class="icon-button" data-close="eventModal" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <form id="eventForm" class="event-form" novalidate>
+        <input type="hidden" id="eventId" />
+        <label class="full"><span data-i18n="title">Title</span><input type="text" id="eventTitle" class="control" required /></label>
+        <label class="full"><span data-i18n="description">Description</span><textarea id="eventDescription" class="control" rows="3"></textarea></label>
+        <label><span data-i18n="startTime">Start time</span><input type="datetime-local" id="eventStart" class="control" required /></label>
+        <label><span data-i18n="endTime">End time</span><input type="datetime-local" id="eventEnd" class="control" required /></label>
+        <label><span data-i18n="category">Category</span><select id="eventCategory" class="control"></select></label>
+        <label><span data-i18n="eventColor">Event color</span><input type="color" id="eventColor" class="control color-control" value="#d4af37" /></label>
+        <label class="full"><span data-i18n="location">Location</span><input type="text" id="eventLocation" class="control" /></label>
+        <label><span data-i18n="reminder">Reminder</span><select id="eventReminder" class="control">
+          <option value="0" data-i18n="atTime">At event time</option>
+          <option value="5" data-i18n="minutes5">5 minutes before</option>
+          <option value="10" data-i18n="minutes10">10 minutes before</option>
+          <option value="15" selected data-i18n="minutes15">15 minutes before</option>
+          <option value="30" data-i18n="minutes30">30 minutes before</option>
+          <option value="60" data-i18n="hour1">1 hour before</option>
+          <option value="1440" data-i18n="day1">1 day before</option>
+          <option value="custom" data-i18n="custom">Custom</option>
+        </select></label>
+        <label id="customReminderWrap" hidden><span data-i18n="customMinutes">Custom (minutes before)</span><input type="number" class="control" id="eventCustomReminder" min="1" max="10080" value="60" /></label>
+        <label><span data-i18n="repeat">Repeat</span><select id="eventRepeat" class="control">
+          <option value="none" data-i18n="none">None</option>
+          <option value="daily" data-i18n="daily">Daily</option>
+          <option value="weekly" data-i18n="weekly">Weekly</option>
+          <option value="monthly" data-i18n="monthly">Monthly</option>
+          <option value="yearly" data-i18n="yearly">Yearly</option>
+        </select></label>
+        <label id="repeatIntervalWrap" hidden><span data-i18n="repeatInterval">Every</span><input type="number" class="control" id="eventRepeatInterval" min="1" max="365" value="1" /></label>
+        <label id="repeatUntilWrap" hidden><span data-i18n="repeatUntil">Repeat until</span><input type="date" class="control" id="eventRepeatUntil" /></label>
+        <label class="checkbox-row full"><input type="checkbox" id="eventCompleted" /><span data-i18n="completed">Completed</span></label>
+        <div class="form-error full" id="eventFormError" role="alert" hidden></div>
+        <div class="modal-actions full">
+          <button type="button" class="btn btn-danger" id="deleteFromForm" hidden><svg class="icon"><use href="#i-trash"></use></svg><span data-i18n="deleteEvent">Delete Event</span></button>
+          <button type="button" class="btn btn-quiet" data-close="eventModal"><span data-i18n="cancel">Cancel</span></button>
+          <button type="submit" class="btn btn-primary"><span data-i18n="saveEvent">Save Event</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event details modal -->
+  <div class="modal-backdrop" id="detailsModal" hidden>
+    <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+      <div class="modal-head"><h2 id="detailsTitle">Event Details</h2><button type="button" class="icon-button" data-close="detailsModal" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div id="detailsBody" class="details-body"></div>
+      <div class="modal-actions" id="detailsActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Load order matters: all modules are plain scripts, no ES modules. -->
+  <script src="js/translations.js"></script>
+  <script src="js/ethiopian-calendar.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/recurring-events.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js").catch(function (error) {
+          console.warn("Service worker registration failed:", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

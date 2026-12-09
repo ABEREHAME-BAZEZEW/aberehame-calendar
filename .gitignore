@@ -1,0 +1,13 @@
+# Temporary and system files
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.log
+
+# Editor and OS folders
+.vscode/
+.idea/
+
+# Local overrides
+*.local.json
